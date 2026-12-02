@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "preseed-tracker",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // No id needed: `wrangler deploy` (4.45+) creates this KV namespace on first deploy.
+  "kv_namespaces": [
+    { "binding": "TRACKER_KV" }
+  ]
+  // Sync key is a secret, never stored here:  npx wrangler secret put SYNC_TOKEN
+}

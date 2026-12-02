@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="description" content="Personal pre-seed funding tracker">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pre-seed tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBEC; --surface:#FFFFFF; --surface-2:#FFF5D3; --ink:#0D1A3A; --ink-2:#5A5A6E; --line:#F0E3B4;
+  --accent:#FFC81F; --accent-ink:#0D1A3A; --accent-text:#8A6200; --soon:#1A3FAE; --soon-bg:#E2E9FA; --ok:#0B8A62; --ok-bg:#DCF5EC;
+  --muted-bg:#FAEFC8; --est:#2E7D78; --est-bg:#DDF2EF; --bad:#5E6070; --bad-bg:#EEEDE6;
+  --gold:#1A3FAE;
+  --sun-1:#FFE45C; --sun-2:#FFCB1F; --sun-3:#FFB300; --hero-ink:#0D1A3A;
+  --radius-lg:16px; --radius-sm:8px;
+  --head:"Archivo", "Arial Black", "Segoe UI", system-ui, sans-serif;
+  --body:"Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15130B; --surface:#201C11; --surface-2:#2A2516; --ink:#FFF8E2; --ink-2:#CFC5A3; --line:#463D20;
+    --accent:#FFD43D; --accent-ink:#15130B; --accent-text:#FFD43D; --soon:#8FB2FF; --soon-bg:#18264A; --ok:#3EDDA6; --ok-bg:#103A33;
+    --muted-bg:#332C17; --est:#6FD0C8; --est-bg:#12302E; --bad:#B4AE98; --bad-bg:#2A2618;
+    --gold:#7FA6FF;
+    --sun-1:#FFE45C; --sun-2:#FFCB1F; --sun-3:#FFB300; --hero-ink:#0D1A3A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15130B; --surface:#201C11; --surface-2:#2A2516; --ink:#FFF8E2; --ink-2:#CFC5A3; --line:#463D20;
+  --accent:#FFD43D; --accent-ink:#15130B; --accent-text:#FFD43D; --soon:#8FB2FF; --soon-bg:#18264A; --ok:#3EDDA6; --ok-bg:#103A33;
+  --muted-bg:#332C17; --est:#6FD0C8; --est-bg:#12302E; --bad:#B4AE98; --bad-bg:#2A2618;
+  --gold:#7FA6FF;
+  --sun-1:#FFE45C; --sun-2:#FFCB1F; --sun-3:#FFB300; --hero-ink:#0D1A3A;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+a{color:var(--accent-text)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+
+header.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;padding:26px 24px 20px;border-radius:22px;color:var(--hero-ink);background:linear-gradient(118deg,var(--sun-1) 0%,var(--sun-2) 52%,var(--sun-3) 100%);box-shadow:0 16px 36px -18px rgba(190,140,0,.55)}
+h1::after{content:"";display:block;width:72px;height:6px;border-radius:3px;background:var(--gold);margin-top:14px}
+h1{font-family:var(--head);font-weight:900;font-stretch:118%;font-variation-settings:"wdth" 118;font-size:clamp(34px,6vw,58px);letter-spacing:-.025em;line-height:.95;margin:0;color:var(--hero-ink)}
+.sub{color:var(--hero-ink);opacity:.82;margin:10px 0 0;max-width:56ch;font-weight:500}
+header.top .btn{background:rgba(255,255,255,.62);border-color:rgba(13,26,58,.22);color:#0D1A3A}
+header.top .btn:hover{background:#fff;border-color:var(--gold)}
+header.top .btn:focus-visible{outline-color:var(--gold)}
+header.top .sync{color:var(--hero-ink);opacity:.8}
+:root{--sub-ink:#0F2A78}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--sub-ink:#9DBBFF}}
+:root[data-theme="dark"]{--sub-ink:#9DBBFF}
+.rail h2,.group-title,.track h3,dialog h2,.tab[aria-selected="true"]{color:var(--sub-ink)}
+.quotes{margin:14px 0 0;display:flex;flex-direction:column;gap:4px}
+.quotes p{margin:0;font-family:var(--head);font-weight:700;font-size:clamp(17px,2.3vw,22px);line-height:1.25;font-variation-settings:"wdth" 106;color:var(--hero-ink)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);padding:8px 13px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px}
+.btn:hover{border-color:var(--accent-text)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sync{font-size:13px;color:var(--ink-2);width:100%;text-align:right}
+
+/* deadline rail */
+.rail{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:14px 16px 16px;margin-bottom:18px}
+.rail h2{font-family:var(--head);font-size:18px;font-weight:800;font-stretch:110%;font-variation-settings:"wdth" 110;margin:0 0 10px}
+.rail-track{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.rail-item{flex:0 0 auto;min-width:170px;border-left:3px solid var(--accent);padding:4px 10px;background:var(--surface-2);border-radius:0 var(--radius-sm) var(--radius-sm) 0;cursor:pointer;text-align:left;border-top:0;border-right:0;border-bottom:0}
+.rail-item.soon{border-left-color:var(--gold)}
+.rail-item.est{border-left-color:var(--est);border-left-style:dashed}
+.rail-item .d{font-family:var(--head);font-size:22px;font-weight:800;line-height:1.1;font-variation-settings:"wdth" 112}
+.rail-item .n{font-size:13px;color:var(--ink-2)}
+.rail-empty{color:var(--ink-2);font-size:14px}
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:14px;overflow-x:auto}
+.tab{background:none;border:0;padding:10px 14px;cursor:pointer;font-weight:600;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.tab .c{font-weight:500;color:var(--ink-2);margin-left:4px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.filters input,.filters select{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px 10px;min-width:0}
+.filters input{flex:1 1 220px}
+
+.group-title{font-family:var(--head);font-size:17px;font-weight:800;font-variation-settings:"wdth" 110;color:var(--ink);margin:24px 0 8px}
+.list{display:flex;flex-direction:column;gap:8px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.card-head{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 14px;cursor:pointer}
+.card-head:hover{background:var(--surface-2);border-radius:var(--radius-lg)}
+.name{font-weight:600;font-size:16px}
+.meta{font-size:13px;color:var(--ink-2);margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--muted-bg);color:var(--ink-2);white-space:nowrap}
+.chip.soon{background:var(--soon-bg);color:var(--soon)}
+.chip.est{background:var(--est-bg);color:var(--est)}
+.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)}
+.chip.st{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.card-body{display:none;border-top:1px solid var(--line);padding:14px}
+.card.open .card-body{display:block}
+.cols{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}.card-head{grid-template-columns:1fr}.chips{justify-content:flex-start}}
+dl.info{margin:0;display:grid;grid-template-columns:110px 1fr;gap:6px 12px;font-size:14px}
+dl.info dt{color:var(--ink-2)}
+dl.info dd{margin:0}
+.why{background:var(--bad-bg);color:var(--bad);border-radius:var(--radius-sm);padding:8px 10px;font-size:14px;margin-bottom:10px}
+.links{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.link-btn{display:inline-block;text-decoration:none;font-weight:600;font-size:14px;padding:7px 12px;border-radius:999px;background:var(--accent);color:var(--accent-ink)}
+.link-btn.ghost{background:transparent;color:var(--accent-text);border:1px solid var(--accent-text)}
+.track h3{font-family:var(--head);font-size:16px;font-weight:800;margin:0 0 8px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.form label{font-size:12px;color:var(--ink-2);display:flex;flex-direction:column;gap:3px}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:7px 9px;font-size:14px;width:100%}
+.form textarea{min-height:64px;resize:vertical}
+.money{display:grid;grid-template-columns:76px 1fr;gap:6px}
+.row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.small-btn{border:1px solid var(--line);background:transparent;padding:6px 11px;border-radius:999px;cursor:pointer;font-size:13px}
+.small-btn:hover{border-color:var(--accent-text)}
+.small-btn.danger{color:var(--bad)}
+
+/* pipeline */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);padding:12px 14px}
+.stat .v{font-family:var(--head);font-size:30px;font-weight:900;line-height:1.05;color:var(--accent-text);font-variation-settings:"wdth" 115}
+.stat .l{font-size:13px;color:var(--ink-2)}
+.table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink-2);font-size:13px;background:var(--surface-2)}
+tr:last-child td{border-bottom:0}
+td button.linklike{background:none;border:0;padding:0;color:var(--accent-text);cursor:pointer;font-weight:600;text-align:left}
+.empty{padding:28px;text-align:center;color:var(--ink-2)}
+
+/* modal */
+dialog{border:1px solid var(--line);border-radius:var(--radius-lg);background:var(--surface);color:var(--ink);padding:20px;max-width:560px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+dialog h2{font-family:var(--head);margin:0 0 8px;font-size:22px;font-weight:800}
+dialog textarea{width:100%;min-height:160px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);padding:8px;font-size:12px;font-family:ui-monospace, SFMono-Regular, Menlo, monospace}
+dialog .row-actions{justify-content:flex-end}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+.note{font-size:13px;color:var(--ink-2);margin-top:22px}
+.drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:26px 16px;margin:6px 0 4px;border:2px dashed var(--line);border-radius:var(--radius-lg);background:var(--surface-2);cursor:pointer}
+.drop strong{font-family:var(--head);font-size:17px;color:var(--sub-ink)}
+.drop span{font-size:13px;color:var(--ink-2)}
+.drop:hover,.drop.over{border-color:var(--gold)}
+.drop:focus-within{outline:2px solid var(--accent-text);outline-offset:2px}
+.file-in{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.paste{margin-top:10px}
+.paste summary{cursor:pointer;font-size:14px;color:var(--ink-2);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1>Pre-seed tracker</h1>
+      <div class="quotes">
+        <p>“Someone will believe in you; you have to find them.”</p>
+        <p>“All it takes is 1 yes.”</p>
+      </div>
+      <p class="sub">Programs, first-cheque funds and angels for a UK pre-seed founder who can relocate. Program details as of 29 Nov 2026.</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="refreshBtn" type="button">Refresh</button>
+      <button class="btn" id="syncBtn" type="button">Sync</button>
+      <button class="btn" id="addBtn" type="button">Add program</button>
+      <button class="btn" id="backupBtn" type="button">Download backup</button>
+      <button class="btn" id="restoreBtn" type="button">Restore</button>
+      <div class="sync" id="sync">Loading your data…</div>
+    </div>
+  </header>
+
+  <section class="rail" aria-label="Upcoming deadlines">
+    <h2>Next deadlines</h2>
+    <div class="rail-track" id="rail"></div>
+  </section>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="good" aria-selected="true" type="button">Good fits<span class="c" id="cGood"></span></button>
+    <button class="tab" role="tab" data-tab="not" aria-selected="false" type="button">Not ideal for me<span class="c" id="cNot"></span></button>
+    <button class="tab" role="tab" data-tab="pipe" aria-selected="false" type="button">My applications<span class="c" id="cPipe"></span></button>
+  </div>
+
+  <div class="filters" id="filters">
+    <input type="search" id="q" placeholder="Search name, location, notes" aria-label="Search">
+    <select id="fCat" aria-label="Type">
+      <option value="">All types</option>
+      <option>Talent investor</option>
+      <option>Accelerator / residency</option>
+      <option>Seed fund</option>
+      <option>Angel investor</option>
+      <option>Global angel investor</option>
+      <option>My additions</option>
+    </select>
+    <select id="fStatus" aria-label="Status"><option value="">Any status</option></select>
+    <select id="fFocus" aria-label="Angel focus">
+      <option value="">Any focus</option>
+      <option value="Techbio">AI drug discovery / techbio</option>
+      <option value="B2B SaaS">B2B SaaS / AI</option>
+    </select>
+  </div>
+
+  <main id="view"></main>
+  <p class="note">Your tracking saves in this browser, and to your Cloudflare site once you connect Sync. Deadlines marked “est.” are estimates from past cycles, so check the official page before planning around them.</p>
+</div>
+
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+
+<script>
+"use strict";
+const TODAY_LABEL = "29 Nov 2026";
+const STATUSES = ["Not started","Researching","Preparing","Applied","Interviewing","Offer","Funded","Rejected","Declined","Withdrawn"];
+const ACTIVE = new Set(["Applied","Interviewing","Offer"]);
+const CURRENCIES = ["£","$","€"];
+
+/* ---------- program data ---------- */
+const PROGRAMS = [
+ // ---- Good fits: talent investors
+ {id:"ef-bridge",name:"Entrepreneurs First: The Bridge Residency",cat:"Talent investor",fit:"good",loc:"San Francisco (8 weeks)",stage:"Pre-team, pre-idea",deal:"~$250K",
+  status:"Spring 2027 applications open now, reviewed on a rolling basis.",start:"April 2027",
+  url:"https://www.joinef.com/",apply:"https://apply.joinef.com/app/bridge-residency-spring-27/",
+  notes:"For young Europeans. EF recommends London or the Bridge for Europe-based founders. You’re assessed as an individual, no cofounder or idea needed; about 80% find a cofounder within eight weeks."},
+ {id:"ef-london",name:"Entrepreneurs First: London Program",cat:"Talent investor",fit:"good",loc:"London, then San Francisco",stage:"Pre-team, pre-idea",deal:"~$250K",
+  status:"Spring 2027: register interest only for now.",start:"April 2027",
+  url:"https://www.joinef.com/",apply:"https://www.joinef.com/register-your-interest-london/",
+  notes:"12 weeks in London, then the last 3 months in San Francisco. Full-time and in person."},
+ {id:"ef-us",name:"Entrepreneurs First: US funding & fellowships",cat:"Talent investor",fit:"good",loc:"San Francisco (3 months)",stage:"Pre-team, pre-idea",deal:"Varies",
+  status:"Rolling applications. EF Start (7-day remote challenge) and Fulcrum (post-AGI founders) feed into it.",start:"Rolling",
+  url:"https://www.joinef.com/",apply:"https://www.joinef.com/apply-us-funding-fellowship/",
+  notes:"Worth it if you’d move to the US. EF says it can’t give individual feedback on these applications."},
+ {id:"antler",name:"Antler",cat:"Talent investor",fit:"good",loc:"~27 cities incl. UK",stage:"Pre-team, pre-idea",deal:"Set by each local fund (e.g. Finland €200K upfront; Singapore $100K for 10%)",
+  status:"Rolling intake in the US, Canada, Nordics and India. Listed start dates: Australia 8 Feb, Nigeria 1 Mar, Korea 15 Mar, Kenya 22 Mar 2027.",start:"Check the UK page",
+  url:"https://www.antler.co/location/uk",apply:"https://www.antler.co/apply",
+  notes:"8-week residency where you build a team from a cohort of 80–100 founders. In the UK, terms are committed on day zero. Listed dates are start dates, not deadlines; apply early."},
+ {id:"spc",name:"South Park Commons Founder Fellowship",cat:"Talent investor",fit:"good",loc:"SF / NY / Bangalore",stage:"−1 to 0 (idea-finding)",deal:"$1M: $400K upfront for 7%, $600K in your next round",
+  status:"Fall 2026 closed 2 Aug. Spring 2026 closed 1 Feb, so expect early Feb 2027.",start:"Spring 2027",
+  deadline:{date:"2027-02-01",est:true,label:"Spring 2027"},
+  url:"https://www.southparkcommons.com/founder-fellowship",apply:"https://southparkcommons.com/apply",
+  notes:"For founders committed to starting a company who are still building conviction in an idea. No fixed timeline or demo day."},
+ {id:"ewor",name:"EWOR Fellowship",cat:"Talent investor",fit:"good",loc:"Virtual-first (Berlin), SF residency twice a year",stage:"Idea to early traction",deal:"Ideation up to €300K; Traction €500K",
+  status:"Applications currently live. Form takes 15–20 minutes.",start:"Rolling",
+  url:"https://www.ewor.com/fellowship",apply:"https://www.ewor.com/apply",
+  notes:"Very selective (about 0.1% acceptance). Weekly 1:1 mentoring from unicorn founders. No relocation needed."},
+
+ // ---- Good fits: accelerators
+ {id:"yc",name:"Y Combinator",cat:"Accelerator / residency",fit:"good",loc:"San Francisco",stage:"Pre-seed / seed",deal:"$500K",
+  status:"W27 on-time deadline (2 Nov) passed but late applications are still accepted; on-time applicants hear by 11 Dec. Spring 2027 not yet announced. Early Decision available for later batches.",start:"W27: Jan 2027; Spring: Apr 2027",
+  deadline:{date:"2027-02-08",est:true,label:"Spring 2027"},
+  url:"https://www.ycombinator.com/",apply:"https://www.ycombinator.com/apply",
+  notes:"Four batches a year, in person in SF. $12M+ in credits and deals."},
+ {id:"speedrun",name:"a16z speedrun",cat:"Accelerator / residency",fit:"good",loc:"San Francisco (12 weeks)",stage:"Pre-seed / seed",deal:"$500K for 10% (SAFE) + $500K follow-on in your next round",
+  status:"SR008 closed 1 Nov (runs 1 Feb–18 Apr 2027). SR009 starts late July 2027; SR007’s window was 20 Apr–17 May, so expect a similar window.",start:"Late July 2027",
+  deadline:{date:"2027-05-16",est:true,label:"SR009"},
+  url:"https://speedrun.a16z.com/",apply:"https://speedrun.a16z.com/apply",
+  notes:"Fewer than 0.4% of applicants accepted. Recent residencies had 70–80 companies. Free to apply."},
+ {id:"hf0",name:"HF0 Residency",cat:"Accelerator / residency",fit:"good",loc:"San Francisco (12-week live-in)",stage:"Pre-seed / seed",deal:"$1M uncapped SAFE for 5%",
+  status:"No current dates published.",start:"Not published",
+  url:"https://www.hf0.com/",
+  notes:"About 10 teams per cohort. Skews toward strong technical and repeat founders."},
+ {id:"neo",name:"Neo Residency",cat:"Accelerator / residency",fit:"good",loc:"San Francisco (3 months) + bootcamp",stage:"Pre-seed",deal:"$750K uncapped SAFE",
+  status:"Winter 2027 dates not yet published.",start:"Winter 2027",
+  url:"https://neo.com/",
+  notes:"12–15 startups per cohort. Low-dilution terms."},
+ {id:"pearx",name:"PearX",cat:"Accelerator / residency",fit:"good",loc:"Bay Area (12 weeks)",stage:"Pre-seed",deal:"$500K–$2M",
+  status:"W27 regular deadline (4 Oct) passed; later applications reviewed on a rolling basis. S26 opened 10 Feb with an early deadline of 22 Feb, so expect S27 around then.",start:"W27: Jan–Apr 2027; S27: summer",
+  deadline:{date:"2027-02-22",est:true,label:"S27 early"},
+  url:"https://pear.vc/pearx/",apply:"https://pear.vc/pearx-application",
+  notes:"No more than ~25 companies per cohort. Two cohorts a year."},
+
+ // ---- Good fits: seed funds
+ {id:"seedcamp",name:"Seedcamp",cat:"Seed fund",fit:"good",loc:"London (expanding in US)",stage:"Pre-seed / seed",deal:"First cheque usually $350K–$1.25M",
+  status:"Rolling. Not a cohort program; pitch it like a pre-seed lead.",start:"Rolling",
+  url:"https://seedcamp.com/",apply:"https://seedcamp.com/faqs/",
+  notes:"Likes to lead or co-lead and helps build the syndicate. 2026 structure: $220M Fund VII plus $100M Select fund."},
+ {id:"concept",name:"Concept Ventures",cat:"Seed fund",fit:"good",loc:"London",stage:"Pre-seed",deal:"Up to £750K",
+  status:"Rolling.",start:"Rolling",url:"https://www.concept.vc/",
+  notes:"Calls itself Europe’s largest dedicated pre-seed fund ($88M Fund II). ElevenLabs pre-seed investor. All Fund I companies raised their next round."},
+ {id:"localglobe",name:"LocalGlobe",cat:"Seed fund",fit:"good",loc:"London",stage:"Pre-seed / seed",deal:"£200–500K initial (per one 2026 guide)",
+  status:"Rolling.",start:"Rolling",url:"https://localglobe.vc/",
+  notes:"One of the UK’s leading seed funds. Confirm its current pre-seed vehicle and cheque size with them directly."},
+ {id:"playfair",name:"Playfair Capital",cat:"Seed fund",fit:"good",loc:"London",stage:"Pre-seed",deal:"Not published ($70M pre-seed fund)",
+  status:"Rolling.",start:"Rolling",url:"https://playfair.vc/",
+  notes:"Describes its approach as high conviction, low volume. Invests before product-market fit."},
+ {id:"ada",name:"Ada Ventures",cat:"Seed fund",fit:"good",loc:"London",stage:"Pre-seed",deal:"Not published",
+  status:"Rolling. Deck submission form online.",start:"Rolling",
+  url:"https://www.adaventures.com/",apply:"https://adaventures.typeform.com/adasubmissions",
+  notes:"Inclusive pre-seed VC that backs the best founders, not just the best-connected."},
+ {id:"sfc",name:"SFC Capital",cat:"Seed fund",fit:"good",loc:"UK",stage:"Pre-seed",deal:"£100–300K for 10–20%",
+  status:"Rolling.",start:"Rolling",url:"https://sfccapital.com/",apply:"https://sfccapital.com/seis-eis-funds",
+  notes:"Sector-agnostic SEIS fund that often leads. Good for a smaller, faster first cheque."},
+ {id:"backed",name:"Backed VC",cat:"Seed fund",fit:"good",loc:"London",stage:"Pre-seed / seed",deal:"$500K–$5M",
+  status:"Rolling.",start:"Rolling",url:"https://backed.vc/",
+  notes:"Fund 3 at $100M. Led a £2.3M pre-seed in March 2026."},
+ {id:"hoxton",name:"Hoxton Ventures",cat:"Seed fund",fit:"good",loc:"London",stage:"Pre-seed to Series A",deal:"$500K–$5M+",
+  status:"Rolling.",start:"Rolling",url:"https://hoxton.vc/",
+  notes:"Comfortable being your first cheque; focuses on going global early."},
+ {id:"speedinvest",name:"Speedinvest",cat:"Seed fund",fit:"good",loc:"Vienna + offices across EMEA",stage:"Pre-seed / seed",deal:"€500K–€3M",
+  status:"Rolling.",start:"Rolling",url:"https://www.speedinvest.com/",
+  notes:"Six offices. Backs fintech, health tech, deep tech and climate."},
+ {id:"kima",name:"Kima Ventures",cat:"Seed fund",fit:"good",loc:"Paris",stage:"Pre-seed / seed",deal:"€150–300K",
+  status:"Rolling.",start:"Rolling",url:"https://www.kimaventures.com/",
+  notes:"Very high volume and never follows on. A fast first cheque, not a round leader."},
+
+ // ---- Good fits: angel investors (AI drug discovery / techbio)
+ {id:"a-milner",name:"Dr Jonathan Milner",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"Cambridge, UK",stage:"Mostly seed to Series A",deal:"Cheque size not published; has led rounds",
+  status:"Active: about 67 investments, latest in Jan 2026.",start:"Rolling",
+  reach:"Warm intro via Cambridge Angels or one of his portfolio founders.",
+  src:"https://seedtable.com/investors/jonathan-milner",
+  notes:"Abcam founder and former chair of Cambridge Angels. Backed AI and computational drug discovery companies including PhoreMost, Kuano and PharmEnable."},
+ {id:"a-richards",name:"Andy Richards",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"Cambridge, UK",stage:"Early stage",deal:"Not published",
+  status:"Co-invested in PharmEnable (AI small-molecule discovery).",start:"Rolling",reach:"Warm intro through the Cambridge life sciences network.",
+  src:"https://www.ch.cam.ac.uk/node/139308",srcLabel:"Deal source",
+  notes:"Cambridge-based entrepreneur and investor who often co-invests with Milner and Ian Tomlinson."},
+ {id:"a-ford",name:"David Ford",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"Oxford, UK",stage:"Early stage",deal:"Not published",
+  status:"Co-invested in PharmEnable.",start:"Rolling",reach:"Warm intro through the Oxford life sciences network.",
+  src:"https://www.ch.cam.ac.uk/node/139308",srcLabel:"Deal source",
+  notes:"Oxford-based life sciences angel."},
+ {id:"a-tomlinson",name:"Dr Ian Tomlinson",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"Cambridge, UK",stage:"Early stage",deal:"Not published",
+  status:"Co-invested in PharmEnable; investor in the Start Codon life science accelerator.",start:"Rolling",reach:"Warm intro; Start Codon is another route in.",
+  src:"https://www.ch.cam.ac.uk/node/139308",srcLabel:"Deal source",
+  notes:"Co-founder of Domantis; chairs several bio-incubators."},
+ {id:"a-white",name:"John White",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"UK",stage:"Pre-seed",deal:"Not published",
+  status:"Joined Big Picture Bio’s £1.5M pre-seed (AI cancer drug combinations), Sep 2026.",start:"Rolling",reach:"Warm intro.",
+  src:"https://dealroom.co/news/151624-uks-big-picture-bio-raises-2m-pre-seed-to-design-cancer-drug-combination/",srcLabel:"Deal source",
+  notes:"A recent, very relevant pre-seed techbio deal."},
+ {id:"a-wren",name:"Wren Capital",cat:"Angel investor",focus:"Both",fit:"good",loc:"London",stage:"Early stage",deal:"Not published",
+  status:"Co-invested in PharmEnable.",start:"Rolling",reach:"Approach directly or via a co-investor.",
+  src:"https://www.ch.cam.ac.uk/node/139308",srcLabel:"Deal source",
+  notes:"Established London angel investor in science, engineering and software businesses."},
+ {id:"a-martlet",name:"Martlet Capital",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"Cambridge, UK",stage:"Early stage",deal:"Not published",
+  status:"Active in Cambridge life sciences rounds.",start:"Rolling",reach:"Approach directly.",
+  src:"https://www.enterprise.cam.ac.uk/?p=17472",srcLabel:"Deal source",
+  notes:"Cambridge-based investor with a growing life sciences portfolio."},
+ {id:"a-o2h",name:"o2h ventures (Human Health EIS fund)",cat:"Angel investor",focus:"Techbio",fit:"good",loc:"UK",stage:"Early stage",deal:"Not published",
+  status:"Active in Cambridge biotech rounds.",start:"Rolling",reach:"Approach directly.",
+  src:"https://www.bioc.cam.ac.uk/node/9502",srcLabel:"Deal source",
+  notes:"EIS fund for human health, so investors get tax relief. Check you qualify for EIS first."},
+ {id:"a-cambridge",name:"Cambridge Angels",cat:"Angel investor",focus:"Both",fit:"good",loc:"Cambridge / London",stage:"Early stage",deal:"Typically £20K–£500K",
+  status:"Apply online. They only invite founders they think have a realistic chance of raising from members.",start:"Rolling",
+  reach:"Online application; members also run office hours.",
+  url:"https://cambridgeangels.com/",apply:"https://cambridgeangels.com/entrepreneurs",
+  notes:"Looks for credible teams and UK-registered, UK-operated businesses."},
+ {id:"a-gomila",name:"Jude Gomila",cat:"Angel investor",focus:"Both",fit:"good",loc:"US / UK",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active in software and biotech.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/biotechnology-angel-investors-united-kingdom",srcLabel:"Investor list",
+  notes:"Listed among top UK biotech angels, investing across software and biotech."},
+ {id:"a-shah",name:"Amar Shah",cat:"Angel investor",focus:"Both",fit:"good",loc:"UK",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active in AI, software and health care.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/biotechnology-angel-investors-united-kingdom",srcLabel:"Investor list",
+  notes:"Listed among top UK biotech angels with an AI focus."},
+
+ // ---- Good fits: angel investors (B2B SaaS / AI)
+ {id:"a-haatch",name:"Haatch Ventures",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Rolling. Runs EIS vehicles.",start:"Rolling",reach:"Approach directly.",
+  src:"https://www.peony.ink/blog/pre-seed-seed-investors-uk",srcLabel:"Investor guide",
+  notes:"Angel-backed fund that invests in B2B SaaS only; portfolio value £1B+."},
+ {id:"a-angelinvest",name:"Angel Invest",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"Berlin (invests in UK too)",stage:"Pre-seed",deal:"€25–100K",
+  status:"Rolling.",start:"Rolling",reach:"Approach directly.",
+  src:"https://www.pitchwise.se/blog/top-pre-seed-investors-in-europe-2026",srcLabel:"Investor guide",
+  notes:"Works more like an angel syndicate than a fund: fast decisions and founder-friendly terms."},
+ {id:"a-newable",name:"Newable Private Investing",cat:"Angel investor",focus:"Both",fit:"good",loc:"London",stage:"Early stage",deal:"Typically £150K–£2.5M",
+  status:"Rolling.",start:"Rolling",reach:"Apply via the network.",
+  src:"https://seedlegals.com/blog/top-uk-angel-investors-and-funds-for-mobile-apps-and-gaming-startups",srcLabel:"Investor guide",
+  notes:"Formerly London Business Angels. Sectors include AI, data science and med-tech."},
+ {id:"a-advantage",name:"Advantage Business Angels",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Early stage",deal:"£25K–£300K",
+  status:"About 10 investments a year.",start:"Rolling",reach:"Apply via the network.",
+  src:"https://growthbusiness.co.uk/?p=19476",srcLabel:"Investor guide",
+  notes:"Sectors: SaaS, fintech, edtech and medtech."},
+ {id:"a-boland",name:"Stan Boland",cat:"Angel investor",focus:"Both",fit:"good",loc:"Cambridge, UK",stage:"Early stage",deal:"Not published",
+  status:"One of the most visible UK angels in early 2026.",start:"Rolling",reach:"Warm intro.",
+  src:"https://www.startupmag.co.uk/funding/most-active-investors-march-2026/",srcLabel:"Investor list",
+  notes:"Ex-CEO of FiveAI. Invests in AI, robotics, healthtech and B2B software."},
+ {id:"a-songhurst",name:"Charlie Songhurst",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Early stage",deal:"Not published",
+  status:"One of the most visible UK angels in early 2026.",start:"Rolling",reach:"Warm intro.",
+  src:"https://www.startupmag.co.uk/funding/most-active-investors-march-2026/",srcLabel:"Investor list",
+  notes:"Very active tech angel."},
+ {id:"a-tunstall",name:"William Tunstall-Pedoe",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active; 100+ startup investments.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/saas-angel-investors-united-kingdom",srcLabel:"Investor list",
+  notes:"Focus on AI, software and machine learning."},
+ {id:"a-hogarth",name:"Ian Hogarth",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed to Series A",deal:"Not published",
+  status:"Listed among the most active UK SaaS angels.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/saas-angel-investors-united-kingdom",srcLabel:"Investor list",
+  notes:"Software, AI and SaaS."},
+ {id:"a-dobson",name:"Rob Dobson",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Very active: 46 relevant SaaS deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/saas-angel-investors-united-kingdom",srcLabel:"Investor list",
+  notes:"Software, SaaS and robotics."},
+ {id:"a-mairs",name:"Chris Mairs",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active SaaS angel.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/saas-angel-investors-united-kingdom",srcLabel:"Investor list",
+  notes:"Software, fintech and e-commerce."},
+ {id:"a-boey",name:"Colin Boey",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed / seed",deal:"~£40K–£120K",
+  status:"Angel and syndicate lead.",start:"Rolling",reach:"Warm intro or direct.",
+  src:"https://www.evalyze.ai/blog/uk-angel-investors",srcLabel:"Investor list",
+  notes:"Enterprise software, AI, analytics, developer tools and legaltech."},
+ {id:"a-grose",name:"Keith Grose",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed to Series A",deal:"~£4K–£40K",
+  status:"Active.",start:"Rolling",reach:"Warm intro or direct.",
+  src:"https://www.evalyze.ai/blog/uk-angel-investors",srcLabel:"Investor list",
+  notes:"Fintech, crypto and B2B SaaS. Scout for Andreessen Horowitz."},
+ {id:"a-mody",name:"Harsh Mody",cat:"Angel investor",focus:"B2B SaaS",fit:"good",loc:"UK",stage:"Pre-seed",deal:"~£4K–£40K",
+  status:"Active.",start:"Rolling",reach:"Warm intro or direct.",
+  src:"https://www.evalyze.ai/blog/uk-angel-investors",srcLabel:"Investor list",
+  notes:"AI, SaaS, deep tech, enterprise and GovTech. Invests with a family office."},
+
+ // ---- Good fits: global angels (AI drug discovery / techbio)
+ {id:"g-rosenberg",name:"Nadav Rosenberg",cat:"Global angel investor",focus:"Both",fit:"good",loc:"UK / France / Israel",stage:"Pre-seed to Series A",deal:"Not published",
+  status:"Active: 10 relevant AI deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/artificial-intelligence-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Invests across software, biotechnology and AI."},
+ {id:"g-oringer",name:"Jon Oringer",cat:"Global angel investor",focus:"Both",fit:"good",loc:"New York, US",stage:"Pre-seed / seed",deal:"$100K–$5M",
+  status:"Active in software and health care.",start:"Rolling",reach:"Warm intro.",
+  src:"https://zyner.io/blog/pre-seed-angel-investors",srcLabel:"Investor list",
+  notes:"Shutterstock founder. Backs SaaS, marketplaces and B2B, and appears on biotech angel lists for health care software."},
+ {id:"g-bernardi",name:"Stefano Bernardi",cat:"Global angel investor",focus:"Techbio",fit:"good",loc:"Italy",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active: 5 relevant biotech deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/biotech-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Invests in software, biotechnology and blockchain."},
+ {id:"g-majoie",name:"Bernard Majoie",cat:"Global angel investor",focus:"Techbio",fit:"good",loc:"France / Belgium",stage:"Pre-seed to Series A",deal:"Not published",
+  status:"Active: 5 relevant biotech deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/biotech-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Biotechnology, medical and health care."},
+ {id:"g-falholt",name:"Per Falholt",cat:"Global angel investor",focus:"Techbio",fit:"good",loc:"Denmark",stage:"Pre-seed to Series A",deal:"Not published",
+  status:"Active: 4 relevant biotech deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/biotech-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Biotechnology, biopharma and robotics."},
+ {id:"g-dusi",name:"Andrea Dusi",cat:"Global angel investor",focus:"Both",fit:"good",loc:"Italy",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active: 4 relevant biotech deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/biotech-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Biotechnology, fintech and software."},
+
+ // ---- Good fits: global angels (B2B SaaS / AI)
+ {id:"g-janz",name:"Christoph Janz",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Berlin, Germany",stage:"Pre-seed / seed",deal:"$100K–$1M",
+  status:"Active.",start:"Rolling",reach:"Warm intro, or via Point Nine.",
+  src:"https://zyner.io/blog/pre-seed-angel-investors",srcLabel:"Investor list",
+  notes:"Point Nine co-founder and one of Europe’s best-known B2B SaaS investors."},
+ {id:"g-traynor",name:"Des Traynor",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Europe / US",stage:"Pre-seed / seed",deal:"~$25K typical",
+  status:"Last public investment Aug 2025.",start:"Rolling",reach:"Warm intro or through the Intercom network.",
+  src:"https://www.evalyze.ai/blog/angel-investor-lists",srcLabel:"Investor list",
+  notes:"Intercom co-founder."},
+ {id:"g-vohra",name:"Rahul Vohra",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Global",stage:"Pre-seed / seed",deal:"$200K–$400K (via fund)",
+  status:"Last public investment Q4 2025.",start:"Rolling",reach:"Warm intro preferred.",
+  src:"https://www.evalyze.ai/blog/angel-investor-lists",srcLabel:"Investor list",
+  notes:"Superhuman CEO; invests through the Todd & Rahul fund."},
+ {id:"g-nagpal",name:"Ankur Nagpal",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"US / global",stage:"Pre-seed",deal:"$25K–$200K (solo-GP fund)",
+  status:"Active.",start:"Rolling",reach:"Twitter DMs sometimes open.",
+  src:"https://www.evalyze.ai/blog/angel-investor-lists",srcLabel:"Investor list",
+  notes:"Teachable founder; invests through Vibe Capital."},
+ {id:"g-tamkivi",name:"Sten Tamkivi",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Estonia / US",stage:"Pre-seed / seed",deal:"$25K–$250K",
+  status:"Active.",start:"Rolling",reach:"Warm intro.",
+  src:"https://zyner.io/blog/pre-seed-angel-investors",srcLabel:"Investor list",
+  notes:"SaaS, fintech and deep tech."},
+ {id:"g-elziere",name:"Thibaud Elziere",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Belgium / France / US",stage:"Pre-seed to Series A",deal:"$5K–$50K",
+  status:"Active: 7 relevant B2B deals listed.",start:"Rolling",reach:"Warm intro or direct.",
+  src:"https://shizune.co/investors/b2b-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Software, SaaS and marketplaces. A small cheque, good for filling a round."},
+ {id:"g-murdoch",name:"Simon Murdoch",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"UK / US",stage:"Pre-seed / seed",deal:"$100K–$5M",
+  status:"Active.",start:"Rolling",reach:"Warm intro.",
+  src:"https://zyner.io/blog/pre-seed-angel-investors",srcLabel:"Investor list",
+  notes:"SaaS, enterprise and AI."},
+ {id:"g-nominacher",name:"Bastian Nominacher",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Germany",stage:"Pre-seed to Series A",deal:"Not published",
+  status:"Active: 3 relevant B2B deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/b2b-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Celonis co-founder. Software, AI and SaaS."},
+ {id:"g-gollner",name:"Julius Göllner",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Germany / Poland / Austria",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active: 4 relevant B2B deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/b2b-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Software, AI and SaaS."},
+ {id:"g-jantzen",name:"Christian Jantzen",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Denmark / Sweden / Finland",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active: 3 relevant B2B deals listed.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/b2b-angel-investors-europe",srcLabel:"Investor list",
+  notes:"SaaS, software and AI."},
+ {id:"g-omar",name:"Ali Omar",cat:"Global angel investor",focus:"B2B SaaS",fit:"good",loc:"Finland / US / Estonia",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Active: 4 relevant B2B deals listed, often in smaller rounds.",start:"Rolling",reach:"Warm intro.",
+  src:"https://shizune.co/investors/b2b-angel-investors-europe",srcLabel:"Investor list",
+  notes:"Software, SaaS and AI."},
+
+ // ---- Not ideal
+ {id:"ef-blr",name:"Entrepreneurs First: Bangalore Winter 2027",cat:"Talent investor",fit:"not",loc:"Bangalore, then San Francisco",stage:"Pre-team, pre-idea",deal:"~$250K",
+  status:"Apply by 4 Dec 2026 for the second of four selection rounds.",start:"February 2027",
+  deadline:{date:"2026-12-04",est:false,label:"Round 2"},
+  url:"https://www.joinef.com/",apply:"https://apply.joinef.com/app/bangalore-winter/",
+  why:"Aimed at India-based founders. EF recommends London or the Bridge if you’re based in Europe.",
+  notes:"14 weeks in Bangalore, then 3 months in San Francisco."},
+ {id:"ef-ai",name:"Entrepreneurs First: Bangalore AI Infra 2027",cat:"Talent investor",fit:"not",loc:"Bangalore, then San Francisco",stage:"Pre-team, pre-idea",deal:"~$250K",
+  status:"Apply by 14 Dec 2026 for the first of two selection rounds.",start:"February 2027",
+  deadline:{date:"2026-12-14",est:false,label:"Round 1"},
+  url:"https://www.joinef.com/",apply:"https://apply.joinef.com/app/winter-27-ai-infra-bangalore/",
+  why:"Aimed at India-based founders, and only for AI infrastructure (compute, databases, compilers, models).",
+  notes:"Move it to Good fits if you’re building AI infrastructure and happy to start in Bangalore."},
+ {id:"techstars",name:"Techstars",cat:"Accelerator / residency",fit:"not",loc:"Multiple cities incl. London",stage:"Pre-seed / seed",deal:"$220K: $200K uncapped MFN SAFE + $20K convertible equity",
+  status:"Spring 2027 deadline (18 Nov) passed. Late applications go to a general pool.",start:"8 March 2027",
+  deadline:{date:"2026-11-18",est:false,label:"Spring 2027"},
+  url:"https://www.techstars.com/",apply:"https://apply.techstars.com/",
+  why:"Priority deadline passed; late applications may not be reviewed with the main pool. Better once you have traction."},
+ {id:"zinc",name:"Zinc Venture Builder",cat:"Talent investor",fit:"not",loc:"London (12 months)",stage:"Pre-idea",deal:"Up to £250K",
+  status:"Places offered first come, first served on a rolling basis.",start:"Cohorts start Oct–Nov and Apr–May",
+  url:"https://www.zinc.vc/",
+  why:"Only for mission-led founders (health and environment). Move it if that’s you."},
+ {id:"project-europe",name:"Project Europe",cat:"Talent investor",fit:"not",loc:"Europe",stage:"Idea stage",deal:"€200K for 6.66%",
+  status:"Backs 10–20 founders per year. No 2027 dates published.",start:"Not published",
+  url:"https://www.projecteurope.co/",
+  why:"Only for founders 25 or under who start their company in Europe."},
+ {id:"arc",name:"Sequoia Arc",cat:"Accelerator / residency",fit:"not",loc:"US / Europe",stage:"Pre-seed / seed",deal:"Terms set company by company",
+  status:"Twice-yearly open call. No call open right now that I could confirm.",start:"Not published",
+  url:"https://sequoiacap.com/arc",
+  why:"No open call at the moment; cohorts are small (about 10 companies)."},
+ {id:"500",name:"500 Global Flagship Accelerator",cat:"Accelerator / residency",fit:"not",loc:"Palo Alto (4 months)",stage:"Seed to Series A",deal:"$150K",
+  status:"Applications reviewed year-round. Next batch dates not published.",start:"Not published",
+  url:"https://500.co/founders/flagship",
+  why:"Aimed at seed to Series A companies rather than pre-seed."},
+ {id:"alchemist",name:"Alchemist Accelerator",cat:"Accelerator / residency",fit:"not",loc:"San Francisco / Chicago (hybrid)",stage:"Seed (enterprise B2B)",deal:"Chicago Launchpad: $50K SAFE",
+  status:"Alchemist Chicago deadline (20 Aug 2026) passed.",start:"Jan 2027 (current class)",
+  url:"https://www.alchemistaccelerator.com/",
+  why:"Enterprise B2B only, and current deadlines have passed."},
+ {id:"startmate",name:"Startmate",cat:"Accelerator / residency",fit:"not",loc:"Australia / New Zealand",stage:"Pre-seed",deal:"$75K for 7.5%",
+  status:"Check the site.",start:"Not published",url:"https://www.startmate.com/",
+  why:"Focused on Australia and New Zealand."},
+ {id:"stationf",name:"Station F",cat:"Accelerator / residency",fit:"not",loc:"Paris",stage:"Early stage",deal:"—",
+  status:"Founders Program 2.0 is paused. F/ai takes startups by recommendation only.",start:"—",
+  url:"https://stationf.co/programs",
+  why:"Main program paused; AI program is referral only."},
+ {id:"cherry",name:"Cherry Ventures",cat:"Seed fund",fit:"not",loc:"Berlin",stage:"Pre-seed / seed",deal:"€1–5M",
+  status:"Rolling.",start:"Rolling",url:"https://www.cherry.vc/",
+  why:"Has high expectations; if you’re raising $500K or less you may be too early."},
+ {id:"pointnine",name:"Point Nine",cat:"Seed fund",fit:"not",loc:"Berlin",stage:"Seed",deal:"€0.5–5M, mostly €1.5–3M",
+  status:"Rolling.",start:"Rolling",url:"https://www.pointnine.com/",
+  why:"Seed-stage B2B SaaS and marketplaces; likely too early at pre-seed."},
+ {id:"cavalry",name:"Cavalry Ventures",cat:"Seed fund",fit:"not",loc:"Berlin",stage:"Pre-seed / seed",deal:"€300K–€2M",
+  status:"Rolling.",start:"Rolling",url:"https://www.cavalry.vc/",
+  why:"Berlin-based; a better fit if you’re building in Germany."},
+ {id:"frst",name:"Frst",cat:"Seed fund",fit:"not",loc:"Paris",stage:"Pre-seed / seed",deal:"Not published",
+  status:"Rolling.",start:"Rolling",url:"https://www.frst.vc/",
+  why:"France-focused."},
+ {id:"credo",name:"Credo Ventures",cat:"Seed fund",fit:"not",loc:"Prague",stage:"Pre-seed to Series A",deal:"$1–5M",
+  status:"Rolling.",start:"Rolling",url:"https://www.credoventures.com/",
+  why:"Backs CEE founders and the diaspora."},
+ {id:"afore",name:"Afore Capital",cat:"Seed fund",fit:"not",loc:"US",stage:"Pre-seed",deal:"~$500K",
+  status:"Rolling. Also runs a program to help founders find ideas.",start:"Rolling",url:"https://www.afore.vc/",
+  why:"US-focused. Only relevant if you relocate and build in the US."},
+ {id:"precursor",name:"Precursor Ventures",cat:"Seed fund",fit:"not",loc:"US",stage:"Pre-seed",deal:"Up to $500K",
+  status:"Rolling.",start:"Rolling",url:"https://precursorvc.com/",
+  why:"Covers the US, Canada and Mexico."},
+ {id:"hustle",name:"Hustle Fund",cat:"Seed fund",fit:"not",loc:"US",stage:"Pre-seed",deal:"$150K",
+  status:"Rolling. Responds within 24–48 hours of a founder call.",start:"Rolling",url:"https://www.hustlefund.vc/",
+  why:"US-focused and a small cheque; better as a round participant than lead."},
+ {id:"2048",name:"2048 Ventures",cat:"Seed fund",fit:"not",loc:"New York / Boston",stage:"Pre-seed",deal:"Not published",
+  status:"Rolling. $82M Fund III closed Jan 2026.",start:"Rolling",url:"https://www.2048.vc/",
+  why:"US-focused; leads in vertical AI, deep tech, healthcare and biotech."},
+ {id:"basecase",name:"basecase capital",cat:"Seed fund",fit:"not",loc:"US",stage:"Pre-idea / pre-product",deal:"$1–2M",
+  status:"Rolling. No decks or pitch meetings.",start:"Rolling",url:"https://www.basecase.vc/",
+  why:"US-focused solo GP."},
+ {id:"boxgroup",name:"BoxGroup",cat:"Seed fund",fit:"not",loc:"New York / San Francisco",stage:"Pre-seed to Series A",deal:"Not published",
+  status:"Rolling.",start:"Rolling",url:"https://www.boxgroup.com/",
+  why:"US-focused."},
+ {id:"a-founderscap",name:"Founders Capital",cat:"Angel investor",focus:"B2B SaaS",fit:"not",loc:"UK",stage:"Growth",deal:"$50K–$200K",
+  status:"Rolling.",start:"Rolling",
+  src:"https://www.openvc.app/investor-lists/angel-investors-ai",srcLabel:"Investor list",
+  why:"Only invests in companies with £200K+ ARR, so too early at pre-seed.",
+  notes:"Founder-operator investor base. FinTech, AI and SaaS."},
+ {id:"a-academe",name:"Angel Academe",cat:"Angel investor",focus:"Both",fit:"not",loc:"London",stage:"Early stage",deal:"£50K–£350K",
+  status:"Pitch events throughout the year; apply online.",start:"Rolling",
+  src:"https://seedlegals.com/blog/top-uk-angel-investors-and-funds-for-mobile-apps-and-gaming-startups",srcLabel:"Investor guide",
+  why:"Only backs female-founded tech startups. Move it to Good fits if that’s you.",
+  notes:"Sectors include health tech, big data and fintech."},
+ {id:"a-archangels",name:"Archangels",cat:"Angel investor",focus:"Both",fit:"not",loc:"Edinburgh",stage:"Early stage",deal:"£50K–£2M (prefers £250–500K)",
+  status:"Rolling.",start:"Rolling",
+  src:"https://seedlegals.com/blog/15-uk-angel-groups-that-invest-in-hardware-startups",srcLabel:"Investor guide",
+  why:"Scotland-based; partners with the Scottish Co-Investment Fund. A better fit if you build in Scotland."},
+ {id:"a-medcity",name:"Angels in MedCity",cat:"Angel investor",focus:"Techbio",fit:"not",loc:"London",stage:"Early stage",deal:"Not published",
+  status:"Little recent deal activity on record.",start:"—",
+  src:"https://www.cbinsights.com/investor/angels-in-medcity",srcLabel:"Investor profile",
+  why:"Its latest recorded investment is from 2019, so it may be inactive.",
+  notes:"Focuses on drug therapies, digital health and medical devices; run with Newable."},
+ {id:"g-hoffman",name:"Reid Hoffman",cat:"Global angel investor",focus:"B2B SaaS",fit:"not",loc:"US",stage:"Pre-seed to growth",deal:"$100K–$20M",
+  status:"Active.",start:"Rolling",
+  src:"https://zyner.io/blog/pre-seed-angel-investors",srcLabel:"Investor list",
+  why:"Very hard to reach without a strong warm intro, and cheques are often far larger than a pre-seed round.",
+  notes:"SaaS, AI and the future of work."}
+];
+
+/* ---------- state ---------- */
+const LS_KEY = "preseed-tracker-v1";
+const TOKEN_KEY = "preseed-tracker-sync-key";
+const API = "/api/state";
+let state = {v:1, tracking:{}, overrides:{}, custom:[], updatedAt:0};
+let syncMode = "local", saveTimer = null, saving = false, pendingSave = false;
+let syncKey = "";
+let ui = {tab:"good", q:"", cat:"", status:"", focus:"", open:new Set()};
+
+function loadLocal(){
+  try{ const raw = localStorage.getItem(LS_KEY); if(raw){ const s = JSON.parse(raw); if(valid(s)) state = normalize(s); } }catch(e){}
+  try{ syncKey = localStorage.getItem(TOKEN_KEY) || ""; }catch(e){}
+}
+function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function valid(s){ return s && typeof s==="object" && typeof s.tracking==="object"; }
+function normalize(s){
+  return {v:1, tracking:s.tracking||{}, overrides:s.overrides||{}, custom:Array.isArray(s.custom)?s.custom:[], updatedAt:Number(s.updatedAt)||0};
+}
+function allPrograms(){
+  return PROGRAMS.concat(state.custom.map(c=>Object.assign({cat:"My additions",fit:"good"},c,{custom:true})));
+}
+function fitOf(p){ return state.overrides[p.id] || p.fit; }
+function track(id){ return state.tracking[id] || {status:"Not started"}; }
+
+function touch(){ state.updatedAt = Date.now(); saveLocal(); scheduleSave(); }
+function scheduleSave(){
+  if(syncMode!=="cloud"){ setSync(); return; }
+  clearTimeout(saveTimer);
+  setSync("Saving…");
+  saveTimer = setTimeout(flush, 700);
+}
+async function api(method, body){
+  const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 10000);
+  try{
+    return await fetch(API, {method, signal:ctrl.signal, cache:"no-store",
+      headers: Object.assign({"Authorization":"Bearer " + syncKey}, body ? {"Content-Type":"application/json"} : {}),
+      body: body ? JSON.stringify(body) : undefined});
+  } finally { clearTimeout(t); }
+}
+async function flush(){
+  if(syncMode!=="cloud") return;
+  if(saving){ pendingSave = true; return; }
+  saving = true;
+  try{
+    const r = await api("PUT", state);
+    if(r.status===409){ const remote = normalize(await r.json()); state = remote; saveLocal(); render(); toast("Newer changes from another device loaded"); }
+    else if(r.status===401){ syncMode="local"; setSync("Sync key rejected. Click Sync to re-enter it."); }
+    else if(!r.ok) throw new Error(r.status);
+    if(syncMode==="cloud") setSync();
+  }catch(e){ setSync("Offline: saved in this browser, will sync next time."); }
+  saving = false;
+  if(pendingSave){ pendingSave=false; flush(); }
+}
+function setSync(msg){
+  const el = document.getElementById("sync");
+  if(msg){ el.textContent = msg; return; }
+  const t = state.updatedAt ? new Date(state.updatedAt).toLocaleString([], {dateStyle:"medium", timeStyle:"short"}) : "never";
+  el.textContent = (syncMode==="cloud" ? "Synced to your Cloudflare site" : "Saved in this browser only") + " · last change " + t;
+}
+async function connectCloud(){
+  if(!syncKey){ syncMode="local"; setSync(); return; }
+  await pull(false);
+}
+async function pull(announce){
+  if(!syncKey){ syncMode="local"; render(); setSync(); if(announce) toast("Refreshed"); return; }
+  setSync("Syncing…");
+  try{
+    const r = await api("GET");
+    if(r.status===401){ syncMode="local"; setSync("Sync key rejected. Click Sync to re-enter it."); render(); return; }
+    if(r.status===404 || r.status===503){ syncMode="local"; setSync("Sync isn’t set up on this site yet; saved in this browser."); render(); return; }
+    if(!r.ok) throw new Error(r.status);
+    syncMode = "cloud";
+    const body = await r.json();
+    if(body && valid(body)){
+      const remote = normalize(body);
+      if(remote.updatedAt > state.updatedAt){ state = remote; saveLocal(); }
+      else if(state.updatedAt > remote.updatedAt){ await flush(); }
+    } else if(state.updatedAt){ await flush(); }
+    render(); setSync();
+    if(announce) toast("Refreshed");
+  }catch(e){
+    syncMode="local";
+    setSync("Couldn’t reach sync; showing data saved in this browser.");
+    render();
+  }
+}
+function openSync(){
+  const inp = el("input",{type:"password",autocomplete:"current-password",placeholder:"Your sync key",value:syncKey});
+  const err = el("p",{class:"meta",role:"alert"});
+  openDlg(el("h2",{text:"Sync across devices"}),
+    el("p",{text:"Enter the sync key you set as SYNC_TOKEN in Cloudflare. It’s remembered on this device, and your tracking then follows you to any device where you enter it."}),
+    el("label",{class:"form",style:"display:block"}, inp), err,
+    el("div",{class:"row-actions"},
+      syncKey ? el("button",{type:"button",class:"btn",text:"Turn off on this device",onclick:()=>{ syncKey=""; try{localStorage.removeItem(TOKEN_KEY);}catch(e){} syncMode="local"; closeDlg(); setSync(); toast("Sync turned off on this device"); }}) : null,
+      el("button",{type:"button",class:"btn",text:"Cancel",onclick:closeDlg}),
+      el("button",{type:"button",class:"btn primary",text:"Connect",onclick:async()=>{
+        const k = inp.value.trim(); if(!k){ err.textContent="Enter your sync key."; return; }
+        syncKey = k; try{ localStorage.setItem(TOKEN_KEY, k); }catch(e){}
+        await pull(false);
+        if(syncMode==="cloud"){ closeDlg(); toast("Sync connected"); } else err.textContent = document.getElementById("sync").textContent;
+      }})));
+  inp.focus();
+}
+
+/* ---------- helpers ---------- */
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  if(attrs) for(const k in attrs){
+    const v = attrs[k];
+    if(v==null || v===false) continue;
+    if(k==="class") n.className = v;
+    else if(k==="text") n.textContent = v;
+    else if(k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else n.setAttribute(k, v===true ? "" : v);
+  }
+  for(const c of kids){ if(c==null||c===false) continue; n.append(c.nodeType ? c : document.createTextNode(String(c))); }
+  return n;
+}
+function safeUrl(u){ return (typeof u==="string" && /^https:\/\//i.test(u)) ? u : null; }
+function today(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+function daysUntil(iso){ const d=new Date(iso+"T00:00:00"); return Math.round((d - today())/86400000); }
+function fmtDate(iso){ return new Date(iso+"T00:00:00").toLocaleDateString([], {day:"numeric", month:"short", year:"numeric"}); }
+function deadlineChip(p){
+  const dl = p.deadline; if(!dl || !dl.date) return null;
+  const n = daysUntil(dl.date);
+  if(n < 0) return el("span",{class:"chip bad",text:"Closed " + fmtDate(dl.date)});
+  if(dl.est) return el("span",{class:"chip est",text:"Est. " + fmtDate(dl.date)});
+  const txt = n===0 ? "Due today" : n===1 ? "1 day left" : n + " days left";
+  return el("span",{class:"chip " + (n<=14 ? "soon":"ok"),text:txt});
+}
+function money(m){ if(!m || m.amount==null || m.amount==="") return ""; const n=Number(m.amount); return (m.cur||"£") + (isFinite(n)? n.toLocaleString() : m.amount); }
+function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+/* ---------- render ---------- */
+function matches(p){
+  const t = track(p.id);
+  if(ui.cat && p.cat!==ui.cat) return false;
+  if(ui.status && t.status!==ui.status) return false;
+  if(ui.focus && p.focus!==ui.focus && p.focus!=="Both") return false;
+  if(ui.q){
+    const hay = [p.name,p.loc,p.stage,p.deal,p.status,p.notes,p.why,p.focus,p.reach,t.notes,t.response].join(" ").toLowerCase();
+    if(!hay.includes(ui.q.toLowerCase())) return false;
+  }
+  return true;
+}
+function render(){
+  const progs = allPrograms();
+  const good = progs.filter(p=>fitOf(p)==="good"), not = progs.filter(p=>fitOf(p)==="not");
+  const pipe = progs.filter(p=>track(p.id).status!=="Not started");
+  document.getElementById("cGood").textContent = good.length;
+  document.getElementById("cNot").textContent = not.length;
+  document.getElementById("cPipe").textContent = pipe.length;
+  renderRail(good);
+  document.getElementById("filters").style.display = "flex";
+  const view = document.getElementById("view"); view.replaceChildren();
+  if(ui.tab==="pipe"){ view.append(renderPipeline(pipe)); return; }
+  const list = (ui.tab==="good" ? good : not).filter(matches);
+  if(!list.length){ view.append(el("div",{class:"empty card",text:"Nothing matches these filters. Clear the search or pick another status."})); return; }
+  const groups = ["Talent investor","Accelerator / residency","Seed fund","Angel investor","Global angel investor","My additions"];
+  for(const g of groups){
+    const items = list.filter(p=>p.cat===g);
+    if(!items.length) continue;
+    items.sort((a,b)=>{
+      const da=a.deadline&&daysUntil(a.deadline.date)>=0?daysUntil(a.deadline.date):9999;
+      const db_=b.deadline&&daysUntil(b.deadline.date)>=0?daysUntil(b.deadline.date):9999;
+      return da-db_ || a.name.localeCompare(b.name);
+    });
+    view.append(el("h2",{class:"group-title",text:g + " (" + items.length + ")"}));
+    const wrap = el("div",{class:"list"});
+    items.forEach(p=>wrap.append(renderCard(p)));
+    view.append(wrap);
+  }
+}
+function renderRail(good){
+  const rail = document.getElementById("rail"); rail.replaceChildren();
+  const items = good.filter(p=>p.deadline && daysUntil(p.deadline.date)>=0)
+    .sort((a,b)=>daysUntil(a.deadline.date)-daysUntil(b.deadline.date));
+  const extra = allPrograms().filter(p=>fitOf(p)!=="good" && p.deadline && !p.deadline.est && daysUntil(p.deadline.date)>=0 && daysUntil(p.deadline.date)<=21);
+  const all = items.concat(extra.filter(e=>!items.includes(e))).sort((a,b)=>daysUntil(a.deadline.date)-daysUntil(b.deadline.date));
+  if(!all.length){ rail.append(el("div",{class:"rail-empty",text:"No dated deadlines coming up. Most funds here take pitches year-round."})); return; }
+  for(const p of all){
+    const n = daysUntil(p.deadline.date);
+    const cls = "rail-item" + (p.deadline.est ? " est" : n<=14 ? " soon" : "");
+    rail.append(el("button",{type:"button",class:cls,onclick:()=>jumpTo(p)},
+      el("div",{class:"d",text:(p.deadline.est?"~":"") + fmtDate(p.deadline.date).replace(/ \d{4}$/,"")}),
+      el("div",{class:"n",text:p.name.replace("Entrepreneurs First: ","EF ") + " · " + p.deadline.label + (p.deadline.est?" (est.)":"") + (fitOf(p)!=="good"?" · not ideal":"")})
+    ));
+  }
+}
+function jumpTo(p){
+  ui.tab = fitOf(p)==="good" ? "good" : "not"; ui.q=""; ui.cat=""; ui.status=""; ui.focus=""; document.getElementById("fFocus").value="";
+  document.getElementById("q").value=""; document.getElementById("fCat").value=""; document.getElementById("fStatus").value="";
+  ui.open.add(p.id); syncTabs(); render();
+  const c = document.getElementById("card-"+p.id); if(c){ c.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); }
+}
+function renderCard(p){
+  const t = track(p.id);
+  const card = el("article",{class:"card" + (ui.open.has(p.id)?" open":""), id:"card-"+p.id});
+  const head = el("div",{class:"card-head",role:"button",tabindex:"0","aria-expanded":ui.open.has(p.id)?"true":"false"},
+    el("div",null, el("div",{class:"name",text:p.name}), el("div",{class:"meta",text:[p.loc,p.deal].filter(Boolean).join(" · ")})),
+    el("div",{class:"chips"}, p.focus ? el("span",{class:"chip",text:p.focus==="Both"?"Techbio + SaaS":p.focus}) : null, deadlineChip(p), t.status!=="Not started" ? el("span",{class:"chip st",text:t.status}) : null, t.requested&&t.requested.amount ? el("span",{class:"chip",text:"Asked " + money(t.requested)}) : null)
+  );
+  const toggle = ()=>{ if(ui.open.has(p.id)) ui.open.delete(p.id); else ui.open.add(p.id); card.classList.toggle("open"); head.setAttribute("aria-expanded", card.classList.contains("open")?"true":"false"); };
+  head.addEventListener("click", toggle);
+  head.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } });
+  card.append(head, renderBody(p));
+  return card;
+}
+function renderBody(p){
+  const t = track(p.id);
+  const body = el("div",{class:"card-body"});
+  const info = el("div");
+  if(fitOf(p)==="not" && p.why) info.append(el("div",{class:"why",text:"Why it’s here: " + p.why}));
+  const dl = el("dl",{class:"info"});
+  const row=(k,v)=>{ if(v){ dl.append(el("dt",{text:k}), el("dd",{text:v})); } };
+  row("Type", p.cat);
+  row("Focus", p.focus==="Both" ? "AI drug discovery / techbio and B2B SaaS / AI" : p.focus==="Techbio" ? "AI drug discovery / techbio" : p.focus==="B2B SaaS" ? "B2B SaaS / AI" : "");
+  row("Location", p.loc); row("Stage", p.stage); row("Deal", p.deal); row("Status", p.status);
+  if(p.deadline) row("Deadline", fmtDate(p.deadline.date) + " · " + p.deadline.label + (p.deadline.est ? " (estimate)" : ""));
+  row("Starts", p.start); row("How to reach", p.reach); row("Notes", p.notes);
+  info.append(dl);
+  const links = el("div",{class:"links"});
+  const u = safeUrl(p.url), a = safeUrl(p.apply);
+  if(a) links.append(el("a",{class:"link-btn",href:a,target:"_blank",rel:"noopener noreferrer",text:"Apply page"}));
+  if(u) links.append(el("a",{class:"link-btn" + (a?" ghost":""),href:u,target:"_blank",rel:"noopener noreferrer",text:"Website"}));
+  const s = safeUrl(p.src);
+  if(s) links.append(el("a",{class:"link-btn" + ((a||u)?" ghost":""),href:s,target:"_blank",rel:"noopener noreferrer",text:p.srcLabel||"Profile / source"}));
+  if(!a && !u && !s) links.append(el("span",{class:"meta",text:"No link saved. Add one with Edit."}));
+  info.append(links);
+  const acts = el("div",{class:"row-actions"});
+  acts.append(el("button",{type:"button",class:"small-btn",text: fitOf(p)==="good" ? "Move to Not ideal" : "Move to Good fits", onclick:()=>{
+    const target = fitOf(p)==="good" ? "not" : "good";
+    if(p.custom){ const c = state.custom.find(x=>x.id===p.id); if(c) c.fit = target; }
+    else if(target===p.fit) delete state.overrides[p.id]; else state.overrides[p.id] = target;
+    touch(); render(); toast(target==="good" ? "Moved to Good fits" : "Moved to Not ideal");
+  }}));
+  if(p.custom){
+    acts.append(el("button",{type:"button",class:"small-btn",text:"Edit",onclick:()=>openProgramForm(p)}));
+    acts.append(el("button",{type:"button",class:"small-btn danger",text:"Delete",onclick:()=>confirmDlg("Delete " + p.name + "?","This removes the program and its tracking.","Delete",()=>{
+      state.custom = state.custom.filter(x=>x.id!==p.id); delete state.tracking[p.id]; touch(); render(); toast("Deleted");
+    })}));
+  }
+  info.append(acts);
+
+  const tr = el("div",{class:"track"}, el("h3",{text:"My tracking"}));
+  const form = el("div",{class:"form"});
+  const upd = (patch)=>{ state.tracking[p.id] = Object.assign({}, track(p.id), patch); touch(); };
+  const status = el("select",{onchange:e=>{ const patch={status:e.target.value}; if(e.target.value==="Applied" && !track(p.id).applied) patch.applied = new Date().toISOString().slice(0,10); upd(patch); render(); }});
+  STATUSES.forEach(s=>status.append(el("option",{value:s,text:s,selected:s===t.status})));
+  const dateIn=(key)=>el("input",{type:"date",value:t[key]||"",onchange:e=>upd({[key]:e.target.value})});
+  const moneyIn=(key)=>{
+    const m = t[key]||{};
+    const cur = el("select",{"aria-label":"Currency",onchange:e=>upd({[key]:Object.assign({},track(p.id)[key]||{},{cur:e.target.value})})});
+    CURRENCIES.forEach(c=>cur.append(el("option",{value:c,text:c,selected:(m.cur||"£")===c})));
+    const amt = el("input",{type:"number",min:"0",step:"1000",inputmode:"numeric",placeholder:"0",value:m.amount??"",onchange:e=>{ upd({[key]:Object.assign({cur:"£"},track(p.id)[key]||{},{amount:e.target.value})}); render(); }});
+    return el("div",{class:"money"},cur,amt);
+  };
+  const textIn=(key,ph)=>{ const ta=el("textarea",{placeholder:ph}); ta.value=t[key]||""; ta.addEventListener("change",e=>upd({[key]:e.target.value})); return ta; };
+  form.append(
+    el("label",null,"Status",status),
+    el("label",null,"Date applied",dateIn("applied")),
+    el("label",null,"Money requested",moneyIn("requested")),
+    el("label",null,"Money offered",moneyIn("offered")),
+    el("label",null,"Response date",dateIn("responseDate")),
+    el("label",null,"Next follow-up",dateIn("followUp")),
+    el("label",{class:"full"},"Response",textIn("response","What they said, terms, feedback")),
+    el("label",{class:"full"},"Notes",textIn("notes","Contacts, intros, prep to-dos"))
+  );
+  tr.append(form);
+  body.append(el("div",{class:"cols"}, info, tr));
+  return body;
+}
+function renderPipeline(pipe){
+  const frag = document.createDocumentFragment();
+  const applied = pipe.filter(p=>["Applied","Interviewing","Offer","Funded","Rejected","Declined","Withdrawn"].includes(track(p.id).status));
+  const active = pipe.filter(p=>ACTIVE.has(track(p.id).status));
+  const offers = pipe.filter(p=>["Offer","Funded"].includes(track(p.id).status));
+  const sums = (key, list)=>{ const by={}; list.forEach(p=>{ const m=track(p.id)[key]; if(m&&m.amount!==""&&m.amount!=null&&isFinite(Number(m.amount))){ by[m.cur||"£"]=(by[m.cur||"£"]||0)+Number(m.amount); } }); const s=Object.entries(by).map(([c,v])=>c+v.toLocaleString()).join(" + "); return s||"—"; };
+  const stats = el("div",{class:"stats"},
+    el("div",{class:"stat"},el("div",{class:"v",text:applied.length}),el("div",{class:"l",text:"Applications sent"})),
+    el("div",{class:"stat"},el("div",{class:"v",text:active.length}),el("div",{class:"l",text:"Still in play"})),
+    el("div",{class:"stat"},el("div",{class:"v",text:offers.length}),el("div",{class:"l",text:"Offers or funded"})),
+    el("div",{class:"stat"},el("div",{class:"v",text:sums("requested",pipe)}),el("div",{class:"l",text:"Total requested"})),
+    el("div",{class:"stat"},el("div",{class:"v",text:sums("offered",pipe)}),el("div",{class:"l",text:"Total offered"}))
+  );
+  frag.append(stats);
+  const list = pipe.filter(matches);
+  if(!list.length){
+    frag.append(el("div",{class:"empty card",text: pipe.length ? "Nothing matches these filters." : "Nothing tracked yet. Open a program in Good fits and set its status to start tracking."}));
+    return frag;
+  }
+  const order = s=>STATUSES.indexOf(s);
+  list.sort((a,b)=>order(track(a.id).status)-order(track(b.id).status) || (track(b.id).applied||"").localeCompare(track(a.id).applied||""));
+  const tbl = el("table");
+  tbl.append(el("thead",null,el("tr",null,...["Program","Status","Applied","Requested","Offered","Response","Follow-up","Links"].map(h=>el("th",{scope:"col",text:h})))));
+  const tb = el("tbody");
+  for(const p of list){
+    const t = track(p.id);
+    const linkCell = el("td");
+    const a = safeUrl(p.apply), u = safeUrl(p.url);
+    if(a) linkCell.append(el("a",{href:a,target:"_blank",rel:"noopener noreferrer",text:"Apply"}));
+    if(a && u) linkCell.append(" · ");
+    if(u) linkCell.append(el("a",{href:u,target:"_blank",rel:"noopener noreferrer",text:"Site"}));
+    tb.append(el("tr",null,
+      el("td",null,el("button",{type:"button",class:"linklike",text:p.name,onclick:()=>jumpTo(p)}), fitOf(p)!=="good"?el("div",{class:"meta",text:"Not ideal list"}):null),
+      el("td",{text:t.status}),
+      el("td",{text:t.applied?fmtDate(t.applied):"—"}),
+      el("td",{text:money(t.requested)||"—"}),
+      el("td",{text:money(t.offered)||"—"}),
+      el("td",{text:(t.response||"—") + (t.responseDate?" ("+fmtDate(t.responseDate)+")":"")}),
+      el("td",{text:t.followUp?fmtDate(t.followUp):"—"}),
+      linkCell
+    ));
+  }
+  tbl.append(tb);
+  frag.append(el("div",{class:"table-wrap"},tbl));
+  return frag;
+}
+
+/* ---------- dialogs ---------- */
+const dlg = document.getElementById("dlg");
+function openDlg(...kids){ dlg.replaceChildren(...kids); if(!dlg.open) dlg.showModal(); }
+function closeDlg(){ if(dlg.open) dlg.close(); }
+function confirmDlg(title, text, okLabel, onOk){
+  openDlg(el("h2",{text:title}), el("p",{text:text}),
+    el("div",{class:"row-actions"}, el("button",{type:"button",class:"btn",text:"Cancel",onclick:closeDlg}), el("button",{type:"button",class:"btn primary",text:okLabel,onclick:()=>{ closeDlg(); onOk(); }})));
+}
+function openProgramForm(existing){
+  const f = existing || {};
+  const inp=(label,key,type)=>{ const i=el("input",{type:type||"text",value:f[key]||""}); i.dataset.key=key; return el("label",null,label,i); };
+  const deadline = el("input",{type:"date",value:(f.deadline&&f.deadline.date)||""});
+  const fitSel = el("select"); [["good","Good fits"],["not","Not ideal for me"]].forEach(([v,l])=>fitSel.append(el("option",{value:v,text:l,selected:(f.fit||"good")===v})));
+  const form = el("div",{class:"form"},
+    el("label",{class:"full"},"Name",(()=>{const i=el("input",{type:"text",value:f.name||"",required:true}); i.dataset.key="name"; return i;})()),
+    inp("Location","loc"), inp("Stage","stage"), inp("Deal","deal"), inp("Starts","start"),
+    el("label",null,"Deadline",deadline), el("label",null,"List",fitSel),
+    el("label",{class:"full"},"Website (https://…)",(()=>{const i=el("input",{type:"url",value:f.url||""}); i.dataset.key="url"; return i;})()),
+    el("label",{class:"full"},"Apply page (https://…)",(()=>{const i=el("input",{type:"url",value:f.apply||""}); i.dataset.key="apply"; return i;})()),
+    el("label",{class:"full"},"Notes",(()=>{const t=el("textarea"); t.value=f.notes||""; t.dataset.key="notes"; return t;})())
+  );
+  const err = el("p",{class:"meta"});
+  openDlg(el("h2",{text: existing ? "Edit program" : "Add a program"}), form, err,
+    el("div",{class:"row-actions"}, el("button",{type:"button",class:"btn",text:"Cancel",onclick:closeDlg}),
+      el("button",{type:"button",class:"btn primary",text: existing ? "Save changes" : "Add program",onclick:()=>{
+        const data = {};
+        form.querySelectorAll("[data-key]").forEach(i=>data[i.dataset.key]=i.value.trim());
+        if(!data.name){ err.textContent="Add a name to save this program."; return; }
+        for(const k of ["url","apply"]) if(data[k] && !safeUrl(data[k])){ err.textContent="Links need to start with https://"; return; }
+        data.fit = fitSel.value; data.cat = "My additions";
+        data.deadline = deadline.value ? {date:deadline.value, est:false, label:"Deadline"} : null;
+        if(existing){ const c=state.custom.find(x=>x.id===existing.id); Object.assign(c,data); }
+        else { data.id = "c-" + Date.now().toString(36); state.custom.push(data); ui.open.add(data.id); ui.tab = data.fit==="good"?"good":"not"; syncTabs(); }
+        touch(); closeDlg(); render(); toast(existing ? "Saved" : "Program added");
+      }})));
+}
+
+/* ---------- backup / restore ---------- */
+function backupJson(){ return JSON.stringify({app:"preseed-tracker", exportedAt:new Date().toISOString(), data:state}, null, 2); }
+function doBackup(){
+  const json = backupJson(), name = "preseed-tracker-backup-" + new Date().toISOString().slice(0,10) + ".json";
+  try{
+    const href = URL.createObjectURL(new Blob([json], {type:"application/json"}));
+    const a = document.createElement("a");
+    a.href = href; a.download = name; document.body.append(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(href), 4000);
+    toast("Backup file downloaded");
+  }catch(e){ toast("Your browser blocked the download"); }
+}
+function parseBackup(text){
+  try{
+    const parsed = JSON.parse(text);
+    const s = parsed && parsed.data ? parsed.data : parsed;
+    if(!valid(s)) return null;
+    return {state:normalize(s), exportedAt: parsed && parsed.exportedAt ? parsed.exportedAt : null};
+  }catch(e){ return null; }
+}
+function applyBackup(b){
+  state = b.state; state.updatedAt = Date.now();
+  saveLocal(); scheduleSave(); closeDlg(); render(); toast("Backup restored");
+}
+function confirmRestore(b, fileName){
+  const tracked = Object.values(b.state.tracking).filter(t=>t && t.status && t.status!=="Not started").length;
+  const added = b.state.custom.length;
+  const when = b.exportedAt ? new Date(b.exportedAt).toLocaleString([], {dateStyle:"medium", timeStyle:"short"}) : "an unknown date";
+  openDlg(el("h2",{text:"Restore this backup?"}),
+    el("p",{text:(fileName ? fileName + " — " : "") + "saved " + when + "."}),
+    el("p",{text:"It has " + tracked + " program" + (tracked===1?"":"s") + " with a status and " + added + " program" + (added===1?"":"s") + " you added. Restoring replaces everything you’re tracking now."}),
+    el("div",{class:"row-actions"}, el("button",{type:"button",class:"btn",text:"Cancel",onclick:closeDlg}),
+      el("button",{type:"button",class:"btn primary",text:"Restore backup",onclick:()=>applyBackup(b)})));
+}
+function openRestore(){
+  const err = el("p",{class:"meta",role:"alert"});
+  const readFile = (file)=>{
+    if(!file) return;
+    const r = new FileReader();
+    r.onload = ()=>{ const b = parseBackup(String(r.result)); if(b) confirmRestore(b, file.name); else err.textContent = "“" + file.name + "” isn’t a tracker backup. Choose the .json file you saved with Download backup."; };
+    r.onerror = ()=>{ err.textContent = "That file couldn’t be read. Try choosing it again."; };
+    r.readAsText(file);
+  };
+  const fileInput = el("input",{type:"file",id:"restoreFile",accept:".json,application/json",class:"file-in",onchange:e=>{ readFile(e.target.files && e.target.files[0]); e.target.value=""; }});
+  const drop = el("label",{class:"drop",for:"restoreFile"},
+    el("strong",{text:"Choose your backup file"}),
+    el("span",{text:"or drag the .json file you downloaded here"}),
+    fileInput);
+  drop.addEventListener("dragover", e=>{ e.preventDefault(); drop.classList.add("over"); });
+  drop.addEventListener("dragleave", ()=>drop.classList.remove("over"));
+  drop.addEventListener("drop", e=>{ e.preventDefault(); drop.classList.remove("over"); readFile(e.dataTransfer.files && e.dataTransfer.files[0]); });
+  const ta = el("textarea",{placeholder:"Paste backup text here"});
+  const paste = el("details",{class:"paste"}, el("summary",{text:"Paste backup text instead"}), ta,
+    el("div",{class:"row-actions"}, el("button",{type:"button",class:"btn",text:"Check pasted text",onclick:()=>{ const b = parseBackup(ta.value); if(b) confirmRestore(b, null); else err.textContent = "That text isn’t a tracker backup. Check you pasted the whole thing."; }})));
+  openDlg(el("h2",{text:"Restore from backup"}),
+    el("p",{text:"Pick the backup file you downloaded. You’ll see what’s in it before anything changes."}),
+    drop, err, paste,
+    el("div",{class:"row-actions"}, el("button",{type:"button",class:"btn",text:"Cancel",onclick:closeDlg})));
+}
+
+/* ---------- wiring ---------- */
+function syncTabs(){ document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", b.dataset.tab===ui.tab?"true":"false")); }
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{ ui.tab=b.dataset.tab; syncTabs(); render(); }));
+document.getElementById("q").addEventListener("input", e=>{ ui.q=e.target.value; render(); });
+document.getElementById("fCat").addEventListener("change", e=>{ ui.cat=e.target.value; render(); });
+const fs = document.getElementById("fStatus"); STATUSES.forEach(s=>fs.append(el("option",{value:s,text:s})));
+fs.addEventListener("change", e=>{ ui.status=e.target.value; render(); });
+document.getElementById("fFocus").addEventListener("change", e=>{ ui.focus=e.target.value; render(); });
+document.getElementById("refreshBtn").addEventListener("click", ()=>pull(true));
+document.getElementById("addBtn").addEventListener("click", ()=>openProgramForm(null));
+document.getElementById("backupBtn").addEventListener("click", doBackup);
+document.getElementById("restoreBtn").addEventListener("click", openRestore);
+
+loadLocal(); render(); setSync();
+connectCloud();
+document.getElementById("syncBtn").addEventListener("click", openSync);
+window.addEventListener("focus", ()=>{ if(syncMode==="cloud") pull(false); });
+</script>
+</body>
+</html>
